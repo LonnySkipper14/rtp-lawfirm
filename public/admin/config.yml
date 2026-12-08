@@ -1,5 +1,5 @@
 backend:
-  name: github
+  name: git-gateway
   repo: LonnySkipper14/rtp-lawfirm          # GANTI: akun/organisasi dan nama repository GitHub
   branch: master                 # sesuaikan dengan branch produksi di Cloudflare Pages
   base_url: https://rtp-lawfirm-v1.dimasdsaputra14.workers.dev
