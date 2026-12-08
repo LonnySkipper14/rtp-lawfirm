@@ -1,0 +1,226 @@
+---
+import { site } from '../lib/site';
+const waNumber = site.whatsapp;
+const scriptUrl = import.meta.env.PUBLIC_SHEETS_SCRIPT_URL ?? '';
+---
+
+<form id="contact-form" class="space-y-5" novalidate>
+  <!-- Honeypot: disembunyikan dari manusia; bot biasanya mengisinya -->
+  <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+    <label for="botcheck">Jangan isi kolom ini</label>
+    <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div>
+    <label for="name" class="mb-1 block text-sm font-medium text-slate-700">
+      Nama Lengkap *
+    </label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      required
+      autocomplete="name"
+      class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div>
+      <label for="email" class="mb-1 block text-sm font-medium text-slate-700">
+        Email *
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+      />
+    </div>
+    <div>
+      <label for="contact" class="mb-1 block text-sm font-medium text-slate-700">
+        WhatsApp *
+      </label>
+      <input
+        id="contact"
+        name="contact"
+        type="text"
+        required
+        inputmode="tel"
+        autocomplete="tel"
+        class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+      />
+    </div>
+    <div>
+      <label for="subject" class="mb-1 block text-sm font-medium text-slate-700">
+        Bidang Hukum
+      </label>
+      <select
+        id="subject"
+        name="subject"
+        class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+      >
+        <option value="">Pilih bidang…</option>
+        <option>Hukum Perdata</option>
+        <option>Hukum Pidana</option>
+        <option>Hukum Keluarga</option>
+        <option>Hukum Bisnis & Perdagangan</option>
+        <option>Legal Drafting & Legal Review</option>
+        <option>Legal Audit & Due Diligence</option>
+        <option>Lainnya</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="message" class="mb-1 block text-sm font-medium text-slate-700">
+      Ringkasan Kasus *
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+    ></textarea>
+  </div>
+
+  <label class="flex items-start gap-2 text-xs text-slate-600">
+    <input id="consent" name="consent" type="checkbox" required class="mt-0.5" />
+    <span>
+      Saya menyetujui pemrosesan data pribadi sesuai
+      <a href="/legal/kebijakan-privasi" class="text-brand-600 underline">
+        Kebijakan Privasi
+      </a>.
+    </span>
+  </label>
+
+  <button id="submit-btn" type="submit" class="btn-primary w-full disabled:opacity-60">
+    Kirim Pesan
+  </button>
+
+  <p class="text-center text-xs text-slate-500">
+    Data akan dikirim melalui WhatsApp dan disimpan sebagai backup.
+  </p>
+</form>
+
+<div
+  id="form-status"
+  class="hidden rounded-md border px-4 py-3 text-sm"
+  role="status"
+  aria-live="polite"
+></div>
+
+<script define:vars={{ waNumber, scriptUrl }}>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const btn = document.getElementById('submit-btn');
+
+  const STYLE = {
+    success: 'rounded-md border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800',
+    error: 'rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800',
+  };
+
+  function show(type, title, text, link) {
+    status.className = STYLE[type];
+    status.replaceChildren();
+    const strong = document.createElement('strong');
+    strong.textContent = title + ' ';
+    status.append(strong, text);
+    if (link) {
+      status.append(' ');
+      const a = document.createElement('a');
+      a.href = link.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'underline';
+      a.textContent = link.label;
+      status.append(a, '.');
+    }
+    status.classList.remove('hidden');
+  }
+
+  const SUCCESS_TEXT =
+    'Tab WhatsApp telah terbuka. Klik Kirim di WhatsApp untuk menyelesaikan konsultasi.';
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    status.classList.add('hidden');
+
+    // Validasi (form memakai novalidate, jadi dicek manual)
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      show('error', 'Data belum lengkap.', 'Isi kolom bertanda * dan centang persetujuan data.');
+      return;
+    }
+
+    const fd = new FormData(form);
+
+    // Honeypot terisi = bot. Tampilkan sukses palsu, jangan kirim apa pun.
+    if (String(fd.get('botcheck') || '').trim() !== '') {
+      form.reset();
+      show('success', 'Terima kasih.', SUCCESS_TEXT);
+      return;
+    }
+
+    const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const contact = String(fd.get('contact') || '').trim();
+    const subject = String(fd.get('subject') || '').trim() || '-';
+    const message = String(fd.get('message') || '').trim();
+
+    const waUrl =
+      'https://wa.me/' + waNumber + '?text=' +
+      encodeURIComponent(
+        'Halo, saya ingin konsultasi hukum.\n\n' +
+        'Nama: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Kontak: ' + contact + '\n' +
+        'Bidang Hukum: ' + subject + '\n\n' +
+        'Ringkasan:\n' + message
+      );
+
+    btn.disabled = true;
+
+    // Buka WhatsApp lebih dulu (sinkron, di dalam user gesture agar tidak diblokir).
+    // Tanpa fitur 'noopener' supaya return value bisa dipakai mendeteksi popup yang diblokir.
+    let win = null;
+    try {
+      win = window.open(waUrl, '_blank');
+      if (win) win.opener = null;
+    } catch (_) {}
+
+    if (!win) {
+      btn.disabled = false;
+      show(
+        'error',
+        'WhatsApp tidak bisa dibuka otomatis.',
+        'Browser mungkin memblokir pop-up. Data Anda masih tersimpan di formulir. Silakan',
+        { href: waUrl, label: 'klik di sini untuk membuka WhatsApp' }
+      );
+      return;
+    }
+
+    // Backup ke Google Sheets (tidak menggagalkan alur WhatsApp jika error)
+    if (scriptUrl) {
+      try {
+        fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            name, email, contact, subject, message,
+            consent: true,
+            consentAt: new Date().toISOString(),
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    form.reset();
+    show('success', 'Terima kasih.', SUCCESS_TEXT);
+    setTimeout(() => { btn.disabled = false; }, 3000);
+  });
+</script>

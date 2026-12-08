@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('area-praktik');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, area: { slug: entry.id, ...entry.data } },
+  }));
+}
+
+const { area, entry } = Astro.props;
+const { Content } = await render(entry);
+import { site } from '../../lib/site';
+const waNumber = site.whatsapp;
+const waText = encodeURIComponent(`Halo, saya ingin konsultasi terkait ${area.title}.`);
+---
+
+<BaseLayout title={`${area.title} — Nama Firma Hukum`} description={area.description}>
+  <article class="container-page max-w-3xl py-16">
+    <a href="/area-praktik" class="text-sm text-brand-600 hover:text-accent-500">
+      ← Semua Area Praktik
+    </a>
+
+    <div class="mt-4 text-4xl">{area.icon}</div>
+    <h1 class="mt-2 font-serif text-4xl text-brand-900">{area.title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-slate-600">{area.description}</p>
+
+    <ul class="mt-8 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-6">
+      {area.highlights.map((h) => (
+        <li class="flex items-start gap-2 text-sm text-slate-700">
+          <span class="mt-0.5 text-accent-500">✓</span>
+          <span>{h}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="article-body mt-8"><Content /></div>
+
+    <div class="mt-12 rounded-lg bg-brand-900 p-8 text-center">
+      <h2 class="font-serif text-2xl text-white">Butuh pendampingan pada bidang ini?</h2>
+      <p class="mt-2 text-sm text-slate-300">
+        Tim kami siap membantu. Konsultasi awal gratis via WhatsApp.
+      </p>
+      <a
+        href={`https://wa.me/${waNumber}?text=${waText}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary mt-5 !bg-accent-500 hover:!bg-accent-600"
+      >
+        Konsultasi Sekarang
+      </a>
+    </div>
+  </article>
+</BaseLayout>

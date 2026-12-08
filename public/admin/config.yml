@@ -1,0 +1,79 @@
+backend:
+  name: github
+  repo: LonnySkipper14/rtp-lawfirm        # GANTI: akun/organisasi dan nama repository GitHub
+  branch: master                 # sesuaikan dengan branch produksi di Cloudflare Pages
+  base_url: https://rantikatiarapartner.com
+  auth_endpoint: api/auth        # dilayani oleh functions/api/auth.js
+
+local_backend: true              # hanya aktif saat dibuka di localhost (npx decap-server)
+publish_mode: simple
+site_url: https://rantikatiarapartner.com
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: pengaturan
+    label: Pengaturan Website
+    files:
+      - name: site
+        label: Kontak & Identitas Firma
+        file: src/content/settings/site.json
+        fields:
+          - { label: Nama firma, name: name, widget: string }
+          - label: Nomor WhatsApp
+            name: whatsapp
+            widget: string
+            hint: "Format internasional tanpa + dan tanpa 0 di depan. Contoh: 6287784624984"
+            pattern: ['^62[0-9]{8,13}$', 'Gunakan format 62xxxxxxxxxx (tanpa +, spasi, atau tanda hubung)']
+          - { label: Nomor telepon (tampilan), name: phone, widget: string, required: false, hint: "Opsional. Contoh: (021) 1234 5678" }
+          - { label: Email, name: email, widget: string }
+          - { label: Alamat kantor, name: address, widget: text, hint: "Satu baris per bagian alamat" }
+          - { label: Jam operasional, name: hours, widget: text }
+          - { label: Link embed peta, name: mapEmbedUrl, widget: string, hint: "Dari Google Maps: Bagikan > Sematkan peta > salin isi src=" }
+
+  - name: tim
+    label: Tim Advokat
+    folder: src/content/tim
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: Nama, name: name, widget: string }
+      - { label: Jabatan, name: jobTitle, widget: string, required: false }
+      - { label: Foto, name: photo, widget: image, required: false }
+      - { label: Bio singkat, name: bio, widget: text }
+      - { label: Pendidikan, name: education, widget: string, required: false }
+      - { label: Nomor izin / lisensi, name: license, widget: string, required: false }
+      - { label: Spesialisasi, name: specializations, widget: list, required: false }
+      - { label: Urutan tampil, name: order, widget: number, value_type: int, default: 99 }
+
+  - name: area-praktik
+    label: Area Praktik
+    folder: src/content/area-praktik
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - { label: Deskripsi singkat, name: description, widget: text }
+      - { label: Ikon (emoji), name: icon, widget: string, default: "⚖️" }
+      - { label: Poin utama, name: highlights, widget: list, required: false }
+      - { label: Urutan tampil, name: order, widget: number, value_type: int, default: 99 }
+      - { label: Isi lengkap, name: body, widget: markdown }
+
+  - name: artikel
+    label: Insights / Artikel
+    folder: src/content/artikel
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - { label: Ringkasan, name: description, widget: text }
+      - { label: Tanggal terbit, name: publishDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Penulis, name: author, widget: string, default: "Tim Redaksi" }
+      - { label: Kategori, name: category, widget: string, default: "Umum" }
+      - { label: Gambar utama, name: image, widget: image, required: false }
+      - { label: Draft (sembunyikan dari publik), name: draft, widget: boolean, default: false }
+      - { label: Isi artikel, name: body, widget: markdown }

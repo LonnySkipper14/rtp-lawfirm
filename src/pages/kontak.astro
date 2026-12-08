@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+import { site } from '../lib/site';
+const waNumber = site.whatsapp;
+const waText = encodeURIComponent('Halo, saya ingin konsultasi hukum.');
+---
+
+<BaseLayout
+  title={`Kontak — ${site.name}`}
+  description="Hubungi kami melalui WhatsApp, email, atau formulir konsultasi."
+>
+  <section class="container-page py-16">
+    <SectionHeader
+      eyebrow="Kontak"
+      title="Hubungi Kami"
+      description="Kami siap membantu Anda. Silakan pilih kanal komunikasi yang paling nyaman."
+    />
+
+    <div class="mt-12 grid gap-10 md:grid-cols-2">
+      <div class="space-y-6">
+        <div class="rounded-lg border border-slate-200 p-6">
+          <h3 class="font-semibold text-brand-900">Alamat Kantor</h3>
+          <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">{site.address}</p>
+        </div>
+
+        <div class="rounded-lg border border-slate-200 p-6">
+          <h3 class="font-semibold text-brand-900">Kontak Langsung</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Email:
+            <a href={`mailto:${site.email}`} class="text-brand-600 underline">
+              {site.email}
+            </a>
+            <br />
+            {site.phone && (<>Telepon: <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="text-brand-600 underline">{site.phone}</a><br /></>)}
+            WhatsApp:
+            <a
+              href={`https://wa.me/${waNumber}?text=${waText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand-600 underline"
+            >
+              Chat WhatsApp
+            </a>
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-slate-200 p-6">
+          <h3 class="font-semibold text-brand-900">Jam Operasional</h3>
+          <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">{site.hours}</p>
+        </div>
+
+        <div class="aspect-video overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+          <iframe
+            title="Lokasi Kantor"
+            src={site.mapEmbedUrl}
+            class="h-full w-full"
+            loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 p-6 md:p-8">
+        <h3 class="font-serif text-2xl text-brand-900">Formulir Konsultasi</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Isi formulir di bawah, pesan Anda akan diteruskan via WhatsApp dan dicatat oleh tim kami.
+        </p>
+
+        <div class="mt-6">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

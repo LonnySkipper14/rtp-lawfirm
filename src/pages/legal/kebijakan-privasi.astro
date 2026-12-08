@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const lastUpdated = '10 Oktober 2026';
+---
+
+<BaseLayout
+  title="Kebijakan Privasi — Nama Firma Hukum"
+  description="Kebijakan privasi dan perlindungan data pribadi sesuai UU PDP."
+>
+  <article class="container-page max-w-3xl py-16">
+    <h1 class="font-serif text-4xl text-brand-900">Kebijakan Privasi</h1>
+    <p class="mt-2 text-sm text-slate-500">Terakhir diperbarui: {lastUpdated}</p>
+
+    <div class="mt-8 space-y-6 text-slate-700 leading-relaxed">
+      <section>
+        <h2 class="font-serif text-2xl text-brand-900">1. Data yang Kami Kumpulkan</h2>
+        <p class="mt-2 text-sm">
+          Kami dapat mengumpulkan data pribadi yang Anda berikan melalui formulir
+          kontak, seperti nama, email, nomor WhatsApp, dan ringkasan kasus.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl text-brand-900">2. Tujuan Pemrosesan</h2>
+        <p class="mt-2 text-sm">
+          Data digunakan semata-mata untuk merespons pertanyaan Anda dan menjalin
+          komunikasi awal terkait layanan hukum.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl text-brand-900">3. Dasar Hukum</h2>
+        <p class="mt-2 text-sm">
+          Pemrosesan dilakukan berdasarkan persetujuan Anda sesuai UU No. 27 Tahun 2022
+          tentang Pelindungan Data Pribadi.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl text-brand-900">4. Pihak Ketiga</h2>
+        <p class="mt-2 text-sm">Kami menggunakan layanan pihak ketiga berikut:</p>
+        <ul class="mt-2 list-disc space-y-1 pl-6 text-sm">
+          <li><strong>Cloudflare Pages</strong> — hosting dan CDN</li>
+          <li><strong>Web3Forms</strong> — pengiriman formulir kontak</li>
+          <li><strong>Cloudflare Turnstile</strong> — proteksi anti-spam</li>
+          <li><strong>OpenStreetMap</strong> — peta lokasi</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl text-brand-900">5. Hak Anda</h2>
+        <p class="mt-2 text-sm">
+          Anda berhak mengakses, memperbaiki, atau menghapus data pribadi Anda dengan
+          menghubungi kami di info@namafirma.com.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-serif text-2xl text-brand-900">6. Retensi</h2>
+        <p class="mt-2 text-sm">
+          Data disimpan hanya selama diperlukan untuk tujuan di atas dan/atau sesuai
+          kewajiban hukum yang berlaku.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { practiceAreas } from '../../data/practiceAreas';
+---
+
+<BaseLayout
+  title="Area Praktik — Nama Firma Hukum"
+  description="Bidang-bidang hukum yang kami tangani untuk klien korporasi dan individu."
+>
+  <section class="container-page py-16">
+    <SectionHeader
+      eyebrow="Area Praktik"
+      title="Bidang Hukum yang Kami Tangani"
+      description="Kami menyediakan layanan hukum menyeluruh, mulai dari konsultasi hingga pendampingan di pengadilan."
+    />
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {practiceAreas.map((area) => (
+        <a
+          href={`/area-praktik/${area.slug}`}
+          class="group rounded-lg border border-slate-200 p-6 transition hover:border-brand-500 hover:shadow-md"
+        >
+          <div class="text-3xl">{area.icon}</div>
+          <h3 class="mt-4 text-lg font-semibold text-brand-900 group-hover:text-brand-700">
+            {area.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{area.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
