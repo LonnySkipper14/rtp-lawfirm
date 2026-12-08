@@ -62,18 +62,4 @@ collections:
       - { label: Urutan tampil, name: order, widget: number, value_type: int, default: 99 }
       - { label: Isi lengkap, name: body, widget: markdown }
 
-  - name: artikel
-    label: Insights / Artikel
-    folder: src/content/artikel
-    extension: md
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: Judul, name: title, widget: string }
-      - { label: Ringkasan, name: description, widget: text }
-      - { label: Tanggal terbit, name: publishDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - { label: Penulis, name: author, widget: string, default: "Tim Redaksi" }
-      - { label: Kategori, name: category, widget: string, default: "Umum" }
-      - { label: Gambar utama, name: image, widget: image, required: false }
-      - { label: Draft (sembunyikan dari publik), name: draft, widget: boolean, default: false }
-      - { label: Isi artikel, name: body, widget: markdown }
+  
