@@ -1,33 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import { getCollection } from 'astro:content';
 
-const team = [
-  {
-    photo: "/images/001.jpeg",
-    name: 'Rima Rantika, S.H., M.H.',
-    specializations: ['Litigasi', 'Arbitrase', 'Sengketa Kontrak'],
-    bio: 'Spesialis litigasi dengan rekam jejak panjang dalam menangani sengketa komersial di pengadilan negeri dan BANI.',
-  },
-  {
-    photo: "/images/002.jpeg",
-    name: 'Tiara Putri A, S.H.',
-    specializations: ['Hukum Korporasi', 'M&A', 'Kepatuhan'],
-    bio: 'Berpengalaman lebih dari 20 tahun mendampingi perusahaan-perusahaan nasional dalam transaksi korporasi dan restrukturisasi.',
-  },
-  {
-    photo: "/images/003.jpeg",
-    name: 'B Prayitno P, S.H., CLA., CPLD.',
-    specializations: ['HKI', 'Teknologi', 'Perjanjian Lisensi'],
-    bio: 'Fokus pada perlindungan kekayaan intelektual dan pendampingan perusahaan teknologi di Indonesia.',
-  },
-  {
-    photo: "/images/004.jpeg",
-    name: 'Zakiah, S.H., S.I.Kom., M.H., M.I.Kom.',
-    specializations: ['Hukum Korporasi', 'M&A', 'Kepatuhan'],
-    bio: 'Berpengalaman lebih dari 20 tahun mendampingi perusahaan-perusahaan nasional dalam transaksi korporasi dan restrukturisasi.',
-  },
-];
+const team = (await getCollection('tim'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((e) => e.data);
 ---
 
 <BaseLayout
