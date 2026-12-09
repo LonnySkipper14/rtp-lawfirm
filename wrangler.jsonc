@@ -2,7 +2,7 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["global_fetch_strictly_public"],
-	"name": "law-firm",
+	"name": "rtp-lawfirm-v1",
 	"main": "./src/worker.js",
 	"assets": {
 		"directory": "./dist",
