@@ -1,13 +1,13 @@
 backend:
   name: github
-  repo: LonnySkipper14/rtp-lawfirm          # GANTI: akun/organisasi dan nama repository GitHub
-  branch: master                 # sesuaikan dengan branch produksi di Cloudflare Pages
-  base_url: https://rtp-lawfirm-v1.dimasdsaputra14.workers.dev/admin
-  auth_endpoint: api/auth        # dilayani oleh functions/api/auth.js
+  repo: LonnySkipper14/rtp-lawfirm
+  branch: master
+  base_url: https://rtp-lawfirm-v1.dimasdsaputra14.workers.dev
+  auth_endpoint: /api/auth
 
-local_backend: true              # hanya aktif saat dibuka di localhost (npx decap-server)
+local_backend: true
 publish_mode: simple
-site_url: https://rtp-lawfirm-v1.dimasdsaputra14.workers.dev/admin
+site_url: https://rtp-lawfirm-v1.dimasdsaputra14.workers.dev
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
